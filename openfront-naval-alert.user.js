@@ -1,24 +1,13 @@
 // ==UserScript==
 // @name         OpenFront Naval Invasion Alert
 // @namespace    http://tampermonkey.net/
-// @version      2.0
+// @version      2.1
 // @description  Exact AlertFrame-style blue border pulse + custom MP3 when a naval invasion is inbound. No automation, no game advantage.
 // @author       Finn
 // @match        https://openfront.io/*
 // @match        https://*.openfront.io/*
-//
-// ─── CUSTOM SOUND FILE ────────────────────────────────────────────────────────
-//  1. Download or create your .mp3 alert sound.
-//  2. Update the path below to wherever you saved it, then uncomment the line.
-//  3. Change @grant from "none" to "GM_getResourceURL" (also uncomment that line).
-//
-// @resource     NAVAL_SOUND file:///C:/Users/prich/Downloads/naval-alert.mp3
+// @resource     NAVAL_SOUND https://raw.githubusercontent.com/pop696969/OpenTools/main/Naval_Invasion.mp3
 // @grant        GM_getResourceURL
-//
-//  If you leave it commented out the script falls back to a built-in siren tone.
-// ──────────────────────────────────────────────────────────────────────────────
-//
-// @grant        none
 // ==/UserScript==
 
 (function () {
@@ -29,7 +18,7 @@
     // ════════════════════════════════════════════════════════
     const CFG = {
         soundVolume:   0.6,    // 0.0 – 1.0
-        useCustomMp3:  false,  // set to true once you've set up @resource above
+        useCustomMp3:  true,   // pulling from GitHub — pop696969/OpenTools
     };
 
     // ════════════════════════════════════════════════════════
