@@ -19,16 +19,12 @@
 
 (function () {
     'use strict';
-
-    // ════════════════════════════════════════════════════════
-    //  CONFIG  —  tweak these to your taste
-    // ════════════════════════════════════════════════════════
     const STORAGE = 'ofNavalAlertKeys_v1';
-
+    
     const CFG = {
-        soundVolume:   0.6,    // 0.0 – 1.0
-        useCustomMp3:  true,   // try MP3 first; on failure → built-in naval synth
-        // Must match @resource NAVAL_SOUND (including ?v=) so TM + XHR use the same revision
+        soundVolume:   0.6,    
+        useCustomMp3:  true,  
+        
         mp3Url:
             'https://raw.githubusercontent.com/pop696969/OpenTools/main/Naval_Invasion.mp3?v=2',
         /** KeyboardEvent.code for “jump camera to latest incoming naval row” (same as clicking that row). */
@@ -63,16 +59,6 @@
         } catch (_) { /* ignore */ }
     }
 
-    // ════════════════════════════════════════════════════════
-    //  AUDIO
-    //  Order: (1) <audio> + GM_getResourceURL blob (2) GM_xmlhttpRequest → Blob URL
-    //         (3) direct <audio src=mp3Url> (4) built-in Web Audio “naval” synth
-    //
-    //  Tweaking the built-in alarm (playBuiltInNavalAlarm):
-    //  • Foghorn: change hornStartHz / hornEndHz / hornSweepSec / hornBlasts — pitch slide = “bwooo”
-    //  • Klaxon:  klaxonHiHz / klaxonLoHz / klaxonStepSec / klaxonPulses — two-tone beeps
-    //  • Mix:     hornGain vs klaxonGain (0–1, scaled by soundVolume on master)
-    // ════════════════════════════════════════════════════════
     let _cachedMp3ObjectUrl = null;
 
     function playAlert() {
@@ -238,17 +224,6 @@
             osc.stop(s + klaxonStepSec);
         }
     }
-
-    // ════════════════════════════════════════════════════════
-    //  ALERT BORDER  —  exact clone of the game's AlertFrame
-    //
-    //  Source: src/client/graphics/layers/AlertFrame.ts
-    //    border: 17px solid
-    //    animation: alertBlink 1.6s ease-in-out  ×2
-    //    @keyframes alertBlink  0%→opacity:0  50%→opacity:1  100%→opacity:0
-    //
-    //  Naval colour: #0091ea  (ocean blue, distinct from red/orange)
-    // ════════════════════════════════════════════════════════
     const ALERT_CSS = `
         #of-naval-alert-border {
             position:       fixed;
@@ -292,28 +267,13 @@
 
     function triggerBorderPulse() {
         const el = ensureBorder();
-
-        // Remove class, force reflow, re-add to restart the CSS animation
         el.classList.remove('animate');
-        void el.offsetWidth; // reflow trick — forces browser to reset the animation
+        void el.offsetWidth; 
         el.classList.add('animate');
 
-        // Clean up class when animation finishes (2 × 1.6s = 3.2s)
+        
         el.addEventListener('animationend', () => el.classList.remove('animate'), { once: true });
     }
-
-    // ════════════════════════════════════════════════════════
-    //  DETECTION  —  MutationObserver on <attacks-display>
-    //
-    //  Incoming naval boats (AttacksDisplay.ts → renderIncomingBoats):
-    //    <button class="text-left text-red-400 …">
-    //      <img class="h-5 w-5 inline-block" style="image-rendering: pixelated" …/>
-    //      …
-    //    </button>
-    //
-    //  Land-attack buttons also use text-red-400 but their soldier icon
-    //  has class="h-4 w-4" + a CSS filter — NOT image-rendering: pixelated.
-    // ════════════════════════════════════════════════════════
     let _prevBoatCount = 0;
 
     function countIncomingNavalBoats(root) {
@@ -342,11 +302,7 @@
         mo.observe(el, { childList: true, subtree: true, characterData: true });
         _prevBoatCount = countIncomingNavalBoats(el);
     }
-
-    // ════════════════════════════════════════════════════════
-    //  HOTKEYS — jump to latest naval (clicks the row = GoToUnit)
-    //  AttacksDisplay incoming boat: @click emits GoToUnitEvent(boat)
-    // ════════════════════════════════════════════════════════
+    
     function isTypingTarget(node) {
         const el = node && node.nodeType === 1 ? node : null;
         if (!el) return false;
@@ -528,9 +484,6 @@
         );
     }
 
-    // ════════════════════════════════════════════════════════
-    //  INIT  —  wait for <attacks-display> to appear
-    // ════════════════════════════════════════════════════════
     function init() {
         loadKeyPrefs();
         mountMiniMenu();
